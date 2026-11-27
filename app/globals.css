@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fafaf8;
+  --foreground: #15181e;
+  --accent-blue: #0066ff;
+  --font-bebas-var: var(--font-bebas, "Bebas Neue", sans-serif);
+  --font-outfit-var: var(--font-outfit, "Outfit", sans-serif);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-outfit-var);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-outfit-var), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow-x: clip;
+  selection-background-color: #0066ff;
+  selection-color: #ffffff;
+}
+
+::selection {
+  background: #0066ff;
+  color: #ffffff;
+}
+
+/* Condensed Display Typography for Hero & Titles */
+.font-display {
+  font-family: var(--font-bebas-var), Impact, sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.font-body {
+  font-family: var(--font-outfit-var), sans-serif;
+}
+
+/* Giant Outline Text for Footers and Watermarks */
+.text-outline-dark {
+  -webkit-text-stroke: 1.5px rgba(21, 24, 30, 0.18);
+  color: transparent;
+}
+
+.text-outline-dark-thick {
+  -webkit-text-stroke: 2.5px rgba(21, 24, 30, 0.22);
+  color: transparent;
+}
+
+/* Subtle Marquee Ticker */
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Minimalist Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #fafaf8;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4cb;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0066ff;
 }
